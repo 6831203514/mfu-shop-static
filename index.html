@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mae Fah Luang School Shop — Uniforms, Books & Supplies</title>
+    <meta
+      name="description"
+      content="Order uniforms, textbooks, stationery and sports gear for Mae Fah Luang University students. Fast pickup at the school office."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <!-- Site header -->
+    <header class="site-header">
+      <div class="container header-row">
+        <a href="#" class="brand">
+          <span class="brand-mark">M</span>
+          <span class="brand-text">
+            <span class="brand-title">Mae Fah Luang</span>
+            <span class="brand-sub">School Shop</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary">
+          <a href="#shop">Shop</a>
+          <a href="#info">Pickup</a>
+          <a href="#info">Help</a>
+        </nav>
+
+        <button
+          id="open-cart"
+          class="btn btn-outline cart-button"
+          type="button"
+          aria-label="Open cart"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-button-label">Cart</span>
+          <span id="cart-count" class="cart-badge" hidden>0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section id="shop" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">New term, ready</span>
+            <h1>Everything for the school day &mdash; sorted.</h1>
+            <p>
+              Browse uniforms, textbooks, stationery and sports kit. Order
+              online, pick up at the school office the next morning.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#shop-grid">Start shopping</a>
+              <a class="btn btn-outline" href="#info">How pickup works</a>
+            </div>
+          </div>
+
+          <div class="hero-collage" id="hero-collage" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- Catalog -->
+      <section class="catalog container" id="shop-grid">
+        <div class="catalog-head">
+          <div>
+            <h2>Shop the store</h2>
+            <p class="muted">Everything you need for the new term, in one place.</p>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="search" type="search" placeholder="Search products…" />
+          </label>
+        </div>
+
+        <div class="tabs" id="category-tabs" role="tablist"></div>
+
+        <div class="product-grid" id="product-grid"></div>
+        <p id="empty-state" class="empty" hidden>No products match your search.</p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="info" class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="footer-title">Mae Fah Luang School Shop</p>
+          <p class="muted">
+            The official store for Mae Fah Luang University students and families.
+          </p>
+        </div>
+        <div>
+          <p class="footer-heading">Pickup</p>
+          <p class="muted">
+            School office, Building A.<br />
+            Monday &ndash; Friday, 8:00 &ndash; 16:00.
+          </p>
+        </div>
+        <div>
+          <p class="footer-heading">Contact</p>
+          <p class="muted">
+            shop@mfu.ac.th<br />
+            (555) 010-0142
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom container">
+        <p>&copy; <span id="year"></span> Mae Fah Luang University. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Cart drawer -->
+    <div class="drawer-root" id="drawer" hidden>
+      <div class="drawer-overlay" data-close-drawer></div>
+      <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <header class="drawer-head">
+          <div>
+            <h3 id="drawer-title">Your cart</h3>
+            <p class="muted small">Review your items before placing the order.</p>
+          </div>
+          <button class="icon-btn" type="button" data-close-drawer aria-label="Close cart">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </header>
+
+        <div class="drawer-body" id="cart-lines"></div>
+
+        <footer class="drawer-foot">
+          <div class="subtotal-row">
+            <span class="muted">Subtotal</span>
+            <strong id="cart-subtotal">฿0</strong>
+          </div>
+          <button id="place-order" class="btn btn-primary btn-lg" type="button" disabled>
+            Place order
+          </button>
+          <p class="muted small center">
+            Pay at pickup &mdash; the school office, Mon&ndash;Fri 8am&ndash;4pm.
+          </p>
+        </footer>
+      </aside>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
